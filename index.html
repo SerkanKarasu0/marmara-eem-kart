@@ -32,6 +32,7 @@ const SITE = {
     "Işık loş olabilir; gölgede veya iç mekânda daha iyi görünür. Her telefonun NFC gücü farklıdır."
   ],
   bolumSitesi: "https://elm-teknoloji.marmara.edu.tr/",
+  kartKilidi: false,   // true yapılırsa oyunlar, kasa, temalar vb. sadece kartı (#kart) okutana açılır
   sosyal: { instagram: "", youtube: "", linkedin: "", x: "" },   // boş olan görünmez
   rehber: {
     ad: "Marmara Üniversitesi EEM", kurum: "Marmara Üniversitesi Teknoloji Fakültesi",
@@ -297,6 +298,35 @@ header{padding:18px 0 6px}
 .duello b{color:var(--vurgu)}
 .paylas-link{margin-top:8px;font-size:.8rem}
 
+/* Sekme satırı: kaydırılabilir sekmeler + sabit simge düğmeleri */
+.nav-satir{display:flex;align-items:center;gap:6px}
+.nav-satir .ic2{flex:1;min-width:0}
+.ikon-btn{flex:none;width:40px;height:38px;border:var(--kenar) solid var(--cizgi);background:var(--kutu);color:var(--yazi);
+  border-radius:var(--r-btn);font:inherit;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.tema-btn .nokta{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
+/* Alttan açılan panel ve yan menü */
+.arka{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none}
+.arka.acik{display:block}
+.alt-panel{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--zemin);border-top:var(--kenar) solid var(--cizgi);
+  border-radius:calc(var(--r) + 6px) calc(var(--r) + 6px) 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom));max-height:78vh;overflow-y:auto;
+  transform:translateY(105%);transition:transform .28s ease;background-image:var(--desen);background-size:var(--desen-boy)}
+.alt-panel.acik{transform:none}
+.panel-bas{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.panel-bas b{font-family:var(--f-baslik);font-size:1.1rem}
+.yan-menu{position:fixed;top:0;right:0;bottom:0;width:min(82vw,330px);z-index:81;background:var(--zemin);border-left:var(--kenar) solid var(--cizgi);
+  padding:18px 16px;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto;background-image:var(--desen);background-size:var(--desen-boy)}
+.yan-menu.acik{transform:none}
+.menu-oge{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;padding:14px;font:inherit;color:var(--yazi);cursor:pointer}
+.menu-oge .em{font-size:1.4rem;width:1.6em;text-align:center}
+.menu-oge b{display:block;font-family:var(--f-baslik)}
+.menu-oge small{color:var(--soluk);font-size:.78rem}
+/* Kısa devre: ortada beliren kart */
+#kisaKart{position:fixed;left:50%;top:50%;width:min(78vw,340px);transform:translate(-50%,-50%) scale(.6);z-index:88;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s}
+#kisaKart.goster{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#kisaKart svg{width:100%;display:block;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+#kisaKart .kled{fill:#ff3b30;filter:drop-shadow(0 0 12px #ff3b30)}
+#kisaKart .kv{stroke:#ffe26a;stroke-width:3;stroke-linecap:round;animation:kivilcim .35s infinite steps(1)}
+
 /* Sekmeler */
 .sekmeler{position:sticky;top:0;z-index:20;background:var(--zemin);padding:10px 0 8px;margin-top:6px;
   border-bottom:var(--kenar) solid var(--cizgi)}
@@ -534,6 +564,98 @@ textarea{min-height:64px;resize:vertical}
 .meydan small{display:block;color:var(--vurgu);font-size:.75rem;font-weight:700;letter-spacing:.06em}
 .meydan .qsoru{margin:6px 0}
 
+/* Hesap makinesi */
+.bant-sec{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;margin-top:10px}
+.bant-sec label{font-size:.85rem;color:var(--soluk)}
+select{width:100%;font:inherit;color:var(--yazi);background:var(--zemin2);border:var(--kenar) solid var(--cizgi);border-radius:calc(var(--r) * .6);padding:9px 10px}
+.sonuc-kutu{margin-top:12px;padding:12px;background:var(--zemin2);border-radius:calc(var(--r) * .6);text-align:center}
+.sonuc-kutu b{font-size:1.5rem;display:block;font-family:var(--f-baslik)}
+.sonuc-kutu small{color:var(--soluk)}
+.ekran{background:var(--zemin2);border:var(--kenar) solid var(--cizgi);border-radius:calc(var(--r) * .6);padding:10px 12px;text-align:right;margin-bottom:10px;min-height:76px}
+.ekran .ifade2{font-size:1rem;color:var(--soluk);word-break:break-all;min-height:1.4em}
+.ekran .sonuc2{font-size:1.7rem;font-weight:700;word-break:break-all}
+.tuslar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tus{padding:13px 0;border:var(--kenar) solid var(--cizgi);background:var(--kutu);color:var(--yazi);border-radius:var(--r-btn);font:inherit;font-weight:600;cursor:pointer;box-shadow:var(--btn-golge);font-size:.95rem}
+.tus.op{background:var(--zemin2)}
+.tus.ana{background:var(--vurgu);color:var(--vurgu-yazi);border-color:transparent}
+.tus.f{font-size:.82rem}
+/* Rehber */
+.bilgi{padding:14px 16px;margin-bottom:10px}
+.bilgi h3{font-family:var(--f-baslik);font-size:1.05rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.bilgi p,.bilgi li{font-size:.93rem;color:var(--soluk)}
+.bilgi p b,.bilgi li b{color:var(--yazi)}
+.bilgi ol,.bilgi ul{padding-left:20px;margin-top:6px}
+.bilgi li{margin:4px 0}
+.yon{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--cizgi);color:var(--vurgu)}
+/* PCB animasyonu */
+.pcb-anim svg{width:100%;display:block;border-radius:calc(var(--r) * .6)}
+.pcb-anim .adim-yazi{text-align:center;font-weight:700;margin:10px 0 4px;min-height:1.4em}
+#pa .fr4{fill:#d9cfa8}
+#pa .bakirK{fill:#c87533;opacity:0;transition:opacity .8s}
+#pa.a1 .bakirK{opacity:1}
+#pa.a2 .bakirK{opacity:0;transition:opacity 1.6s}
+#pa .yol{fill:none;stroke:#d8913f;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+#pa.a2 .yol{opacity:1;animation:ciz 2s ease forwards}
+#pa .yol.ince{stroke-width:3}
+@keyframes ciz{to{stroke-dashoffset:0}}
+#pa .maske{fill:#1f6b3d;opacity:0;transition:opacity 1s}
+#pa.a3 .maske{opacity:.82}
+#pa .silk{opacity:0;transition:opacity .5s}
+#pa.a4 .silk{opacity:1}
+#pa.a4 .silk.s2{transition-delay:.35s}#pa.a4 .silk.s3{transition-delay:.7s}#pa.a4 .silk.s4{transition-delay:1.05s}
+#pa .eleman{opacity:0;transform:translateY(-60px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.6,1)}
+#pa.a5 .eleman{opacity:1;transform:none}
+#pa .pled{fill:#7a2a24}
+#pa.a6 .pled{fill:#ff3b30;filter:drop-shadow(0 0 8px #ff3b30);animation:yan 1.4s ease-in-out infinite}
+/* Hayvan arkadaş */
+.hayvan-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.hayvan-kart{padding:10px 6px;text-align:center;cursor:pointer;font:inherit;color:var(--yazi)}
+.hayvan-kart .em{font-size:1.9rem;display:block}
+.hayvan-kart b{display:block;font-size:.82rem}
+.hayvan-kart small{color:var(--soluk);font-size:.7rem}
+.hayvan-kart.kilitli .em{filter:grayscale(1);opacity:.35}
+.hayvan-kart.kilitli{cursor:default}
+.hayvan-kart[aria-pressed="true"]{outline:3px solid var(--vurgu);outline-offset:-3px}
+#hayvan{position:fixed;left:0;top:0;z-index:58;width:40px;height:44px;display:none;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#hayvan .hv{position:absolute;left:0;bottom:0;font-size:30px;line-height:1;transition:transform .15s}
+#hayvan .aks{position:absolute;left:13px;top:-4px;font-size:15px;line-height:1;pointer-events:none}
+#hayvan.yuru .hv{animation:yuru .45s ease-in-out infinite}
+#hayvan.zipla .hv{animation:zipla .5s ease}
+@keyframes yuru{0%,100%{margin-bottom:0}50%{margin-bottom:3px}}
+@keyframes zipla{0%,100%{margin-bottom:0}40%{margin-bottom:22px}}
+.kalp{position:fixed;z-index:59;font-size:18px;pointer-events:none;animation:kalp 1s ease-out forwards}
+@keyframes kalp{to{transform:translateY(-36px);opacity:0}}
+
+/* Menü: bulunduğun sayfa koyu */
+.menu-oge[aria-current="page"]{background:var(--vurgu);border-color:transparent;color:var(--vurgu-yazi)}
+.menu-oge[aria-current="page"] small{color:var(--vurgu-yazi);opacity:.85}
+.ikon-btn.aktif{background:var(--vurgu);color:var(--vurgu-yazi);border-color:transparent}
+/* Kart kilidi */
+.kilit-ekran{padding:26px 18px;text-align:center}
+.kilit-ekran .buyuk{font-size:3rem;display:block;margin-bottom:6px}
+.kilit-ekran h3{font-family:var(--f-baslik);font-size:1.3rem;margin-bottom:8px}
+.kilit-ekran p{color:var(--soluk);font-size:.95rem;margin:6px auto;max-width:28em}
+.kilit-ekran ol{text-align:left;max-width:26em;margin:12px auto;padding-left:22px;color:var(--soluk)}
+.kilit-ekran li{margin:5px 0}
+.duello-not{margin-top:10px;font-size:.85rem;color:var(--soluk);text-align:center}
+/* Alet çantası */
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form2 label{display:block;font-size:.78rem;color:var(--soluk);margin-bottom:3px}
+.form2 .tam2{grid-column:1/-1}
+.cikti2{margin-top:10px;padding:10px 12px;background:var(--zemin2);border-radius:calc(var(--r) * .6);font-size:.93rem;line-height:1.6}
+.cikti2 b{color:var(--yazi)}
+.birim-liste{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.birim-liste div{background:var(--zemin2);border-radius:calc(var(--r) * .5);padding:8px 10px;font-size:.9rem}
+.birim-liste small{color:var(--soluk);display:block;font-size:.72rem}
+/* Zaman tüneli */
+.tunel{position:relative;padding-left:22px}
+.tunel::before{content:"";position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:var(--cizgi)}
+.olay{position:relative;margin:0 0 12px}
+.olay::before{content:"";position:absolute;left:-20px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--vurgu);box-shadow:0 0 0 3px var(--zemin)}
+.olay .kutu{padding:10px 14px}
+.olay b{font-family:var(--f-baslik);color:var(--vurgu);font-size:1.05rem}
+.olay p{font-size:.9rem;color:var(--soluk);margin-top:2px}
+
 /* Kasa */
 .kilitler{display:grid;gap:12px}
 .kilit-kart{padding:16px}
@@ -591,7 +713,9 @@ textarea{min-height:64px;resize:vertical}
 #tSatir{display:flex;gap:8px;align-items:center;border-top:1px solid #1f4a2f;padding:10px 0 calc(14px + env(safe-area-inset-bottom))}
 #tSatir span{color:#ffc247}
 #tGiris{flex:1;background:none;border:none;color:#8dffa8;font:inherit;outline:none;padding:6px 0}
-#tKapat{position:absolute;top:10px;right:12px;background:none;border:1px solid #1f4a2f;color:#8dffa8;font:inherit;padding:4px 10px;cursor:pointer}
+#tUst{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1f4a2f;padding:0 0 10px;margin-bottom:10px;padding-top:env(safe-area-inset-top)}
+#tUst span{color:#ffc247;font-size:12px;letter-spacing:.1em}
+#tKapat{background:none;border:1px solid #1f4a2f;color:#8dffa8;font:inherit;padding:6px 14px;cursor:pointer}
 
 /* Konfeti */
 #konfeti{position:fixed;inset:0;z-index:92;pointer-events:none;display:none}
@@ -654,12 +778,15 @@ textarea{min-height:64px;resize:vertical}
 </header>
 
 <nav class="sekmeler" aria-label="Bölümler">
-  <div class="sar"><div class="ic2">
+  <div class="sar nav-satir"><div class="ic2">
     <button class="sekme" data-git="ana" type="button">Ana sayfa</button>
     <button class="sekme" data-git="oyunlar" type="button">Oyunlar</button>
     <button class="sekme" data-git="kasa" type="button">Gizli Kasa</button>
     <button class="sekme" data-git="rozetler" type="button">Rozetler</button>
-  </div></div>
+  </div>
+  <button class="ikon-btn" id="temaIkon" type="button" aria-label="Tema seç">🎨</button>
+  <button class="ikon-btn" id="menuBtn" type="button" aria-label="Menü"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
 </nav>
 
 <main class="sar">
@@ -923,6 +1050,12 @@ textarea{min-height:64px;resize:vertical}
       <div class="kutu"><b id="sKart">0</b><small>kart okutma</small></div>
     </div>
     <div class="rozetler" id="rozetler"></div>
+    <h2 style="margin-top:26px">Mühendis kimliğim</h2>
+    <div class="kutu ic">
+      <p class="aciklama">Unvanın, rozetlerin ve hayvan arkadaşınla bir kimlik kartı oluştur; resim olarak indirip arkadaşlarına göster.</p>
+      <div class="satir"><input type="text" id="kimlikAd" maxlength="40" placeholder="Kimlikteki adın (isteğe bağlı)" style="flex:1;min-width:160px"><button class="kbtn ana" id="kimlikIndir" type="button">🪪 İndir</button></div>
+      <p class="ipucu">Adın sadece bu telefonda kalır ve resme yazılır; hiçbir yere gönderilmez.</p>
+    </div>
     <h2 style="margin-top:26px">Kariyer yolu</h2>
     <div class="kutu ic"><p class="aciklama" style="margin:0">Her rozet 50 XP. Ayrıca: quiz doğrusu 5, renk kodu 2, Mors 3, Sırayı hatırla turu 3, LED/lehim/lojik/osiloskop 10, arıza 15, günün meydan okuması 25, kart okutma 20 XP.<br>
       🔰 Stajyer → 🔧 Teknisyen (150) → 🛠️ Tekniker (400) → 🎓 Mühendis (800) → 📐 Kıdemli Mühendis (1400) → 🏆 Baş Mühendis (2200)</p></div>
@@ -930,6 +1063,219 @@ textarea{min-height:64px;resize:vertical}
     <p class="aciklama">Metal serisi rozet topladıkça açılır: Bakır → Gümüş → Altın → Elmas → Süperiletken.</p>
     <div class="tema-liste" id="temaListe"></div>
     <p class="aciklama" style="margin-top:14px">Bazı rozetler sayfanın içine saklandı. İpucu: bazı şeylere dokunmak, bazılarına basılı tutmak gerekir.</p>
+    <h2 style="margin-top:26px">Bu telefondaki kayıt</h2>
+    <div class="kutu ic"><p class="aciklama">Kartı bir kez okuttuğunda bu telefon "kart sahibi" olarak hatırlanır; sonra adresi kartsız açsan da bölümler açık kalır. Rozetler, XP, skorlar ve hayvanın da sadece bu telefonda saklanır. Hepsini silip baştan başlamak istersen:</p>
+      <button class="kbtn" id="sifirla" type="button">Kaydı sıfırla</button></div>
+  </section>
+</div>
+<!-- ======================= KART KİLİDİ ======================= -->
+<div class="gorunum" id="g-kilit" hidden>
+  <section>
+    <div class="kutu kilit-ekran">
+      <span class="buyuk">🔒</span>
+      <h3 id="kilitBaslik">Bu bölüm kart sahiplerine özel</h3>
+      <p>Oyunlar, Gizli Kasa, rozetler, temalar, hesap makinesi, rehber ve hayvan arkadaşlar <b>Dokun-Yan NFC Kart</b>'ı okutanlara açılır.</p>
+      <ol><li>Telefonunun NFC'sini aç.</li><li>Kartın ortasını telefonun arkasına dokundur.</li><li>Açılan sayfada her şey açılır; bu telefon artık hatırlanır.</li></ol>
+      <p>Kartın yok mu? Marmara Üniversitesi Elektrik-Elektronik Mühendisliği tanıtım gününde dağıtılıyor. Bir arkadaşın <b>meydan okuma linki</b> gönderdiyse onu kartsız da oynayabilirsin.</p>
+      <div class="satir" style="justify-content:center;margin-top:14px"><button class="kbtn ana" type="button" id="kilitDon">Tanıtıma dön</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= HESAP MAKİNESİ ======================= -->
+<div class="gorunum" id="g-hesap" hidden>
+  <section>
+    <h2>Direnç renk kodu hesaplayıcı</h2>
+    <div class="kutu ic">
+      <div class="satir"><button class="kbtn ana" id="b4" type="button" aria-pressed="true">4 bant</button><button class="kbtn" id="b5" type="button" aria-pressed="false">5 bant</button></div>
+      <svg viewBox="0 0 360 90" id="hcSvg" aria-label="Seçilen bantlarla direnç" style="width:100%;max-width:360px;display:block;margin:12px auto 0"></svg>
+      <div class="bant-sec" id="bantSec"></div>
+      <div class="sonuc-kutu"><b id="hcDeger">—</b><small id="hcAralik"></small></div>
+      <p class="ipucu" style="margin-top:10px">4 bantlı: rakam, rakam, çarpan, tolerans. 5 bantlı (hassas dirençler): rakam, rakam, rakam, çarpan, tolerans. Okumaya tolerans bandının (genelde altın veya gümüş, biraz aralıklı) karşı ucundan başla.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Ohm yasası ve güç</h2>
+    <div class="kutu ic">
+      <p class="aciklama">Herhangi ikisini yaz, diğerlerini bulsun.</p>
+      <div class="form2">
+        <div><label for="ohV">Gerilim V (volt)</label><input type="text" id="ohV" inputmode="decimal" placeholder="örn. 9"></div>
+        <div><label for="ohI">Akım I (mA)</label><input type="text" id="ohI" inputmode="decimal" placeholder="örn. 20"></div>
+        <div><label for="ohR">Direnç R (Ω)</label><input type="text" id="ohR" inputmode="decimal" placeholder="örn. 470"></div>
+        <div><label for="ohP">Güç P (mW)</label><input type="text" id="ohP" inputmode="decimal" placeholder="örn. 100"></div>
+      </div>
+      <div class="satir" style="margin-top:10px"><button class="kbtn ana" id="ohHesap" type="button">Hesapla</button><button class="kbtn" id="ohTemiz" type="button">Temizle</button></div>
+      <div class="cikti2" id="ohSonuc">V = I · R · P = V · I</div>
+    </div>
+  </section>
+  <section>
+    <h2>LED direnci hesaplayıcı</h2>
+    <div class="kutu ic">
+      <div class="form2">
+        <div><label for="ledV">Kaynak gerilimi (V)</label><input type="text" id="ledV" inputmode="decimal" value="5"></div>
+        <div><label for="ledR">LED rengi</label><select id="ledR">
+          <option value="2">Kırmızı (≈2,0 V)</option><option value="2,1">Sarı / turuncu (≈2,1 V)</option><option value="3">Yeşil (≈3,0 V)</option>
+          <option value="3,2">Mavi / beyaz (≈3,2 V)</option><option value="1,3">Kızılötesi (≈1,3 V)</option></select></div>
+        <div><label for="ledI">LED akımı (mA)</label><input type="text" id="ledI" inputmode="decimal" value="15"></div>
+        <div><label for="ledN">Seri LED sayısı</label><input type="text" id="ledN" inputmode="numeric" value="1"></div>
+      </div>
+      <div class="cikti2" id="ledSonuc"></div>
+    </div>
+  </section>
+  <section>
+    <h2>Kod çözücü</h2>
+    <div class="kutu ic">
+      <div class="form2">
+        <div><label for="kdDir">SMD direnç kodu</label><input type="text" id="kdDir" placeholder="103 · 4R7 · 1002"></div>
+        <div><label for="kdKon">Kondansatör kodu</label><input type="text" id="kdKon" placeholder="104 · 222 · 47"></div>
+      </div>
+      <div class="cikti2" id="kdSonuc">Bir kod yaz.</div>
+    </div>
+  </section>
+  <section>
+    <h2>Birim çevirici</h2>
+    <div class="kutu ic">
+      <div class="form2">
+        <div><label for="bcDeger">Değer</label><input type="text" id="bcDeger" inputmode="decimal" value="100"></div>
+        <div><label for="bcBirim">Birim</label><select id="bcBirim"></select></div>
+      </div>
+      <div class="birim-liste" id="bcSonuc"></div>
+    </div>
+  </section>
+  <section>
+    <h2>Bilimsel hesap makinesi</h2>
+    <div class="kutu ic">
+      <div class="ekran mono"><div class="ifade2" id="hmIfade"></div><div class="sonuc2" id="hmSonuc">0</div></div>
+      <div class="tuslar" id="tuslar"></div>
+      <p class="ipucu" style="margin-top:10px">Ondalık için virgül kullan. "2π", "3(4+1)" gibi çarpımları anlar. DEG/RAD açı birimini değiştirir.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= ELEKTRONİK REHBERİ ======================= -->
+<div class="gorunum" id="g-rehber" hidden>
+  <section>
+    <h2>Temel elemanlar</h2>
+    <div class="kutu bilgi"><h3>Direnç <span class="yon">YÖNSÜZ</span></h3>
+      <p>Akıma karşı koyar, akımı sınırlar. Birimi <b>ohm (Ω)</b>. <b>Yönü yoktur</b>; iki ucu aynıdır, istediğin tarafa takılır.</p>
+      <ul><li>Değeri bacaklı dirençlerde <b>renk bantlarıyla</b>, SMD dirençlerde <b>3 rakamla</b> yazılır: <b>103</b> = 10 × 10³ = 10 kΩ, <b>4R7</b> = 4,7 Ω.</li>
+      <li>Ölçerken direnci devreden çıkar; devredeyken diğer elemanlar ölçümü bozar.</li></ul></div>
+    <div class="kutu bilgi"><h3>Kondansatör <span class="yon">TÜRÜNE GÖRE</span></h3>
+      <p>Enerjiyi elektrik alanında depolar. Birimi <b>farad (F)</b>; pratikte pF, nF, µF.</p>
+      <ul><li><b>Seramik</b> (küçük, mercimek gibi): <b>yönsüz</b>. Üzerinde kod olur: <b>104</b> = 100 nF.</li>
+      <li><b>Elektrolitik</b> (silindir): <b>yönlü</b>. <b>Uzun bacak +</b>, gövdedeki <b>şeritli taraf −</b>. Ters takılırsa şişer, patlayabilir.</li>
+      <li><b>Tantal</b>: yönlü; üzerindeki <b>çizgi + tarafı</b> gösterir (elektrolitiğin tersi, dikkat).</li></ul></div>
+    <div class="kutu bilgi"><h3>Bobin <span class="yon">YÖNSÜZ</span></h3>
+      <p>Enerjiyi manyetik alanında depolar. Birimi <b>henry (H)</b>. Tek başına bir bobinin <b>yönü yoktur</b>.</p>
+      <ul><li>Trafo gibi birbirine bağlı bobinlerde şemadaki <b>nokta</b> sarımların başlangıç yönünü gösterir.</li>
+      <li>Bu karttaki bobin bir parça değil, PCB'nin üstündeki <b>4 turluk bakır yol</b>.</li></ul></div>
+    <div class="kutu bilgi"><h3>Diyot <span class="yon">YÖNLÜ</span></h3>
+      <p>Akımı tek yönde geçirir. Gövdedeki <b>çizgi katot (−)</b> tarafıdır; şemadaki üçgenin ucu akımın yönünü gösterir.</p>
+      <ul><li>Ölçü aletinin <b>diyot modunda</b> doğru yönde silisyum diyot ≈ 0,5–0,7 V, Schottky ≈ 0,2–0,4 V gösterir; ters yönde <b>OL</b> (açık devre) yazar.</li></ul></div>
+    <div class="kutu bilgi"><h3>LED <span class="yon">YÖNLÜ</span></h3>
+      <p>Işık yayan diyot. <b>Uzun bacak anot (+)</b>, kısa bacak ve gövdedeki <b>düz kenar katot (−)</b>.</p>
+      <ul><li>SMD LED'lerde katot genellikle küçük bir işaret veya çentikle gösterilir; işaret üreticiye göre değişir, emin olmak için veri sayfasına bak.</li>
+      <li>Mutlaka seri bir dirençle kullanılır: R = (V − V_LED) / I.</li></ul></div>
+  </section>
+  <section>
+    <h2>Elektroniğin zaman tüneli</h2>
+    <div class="tunel">
+      <div class="olay"><div class="kutu"><b>1800</b><p>Alessandro Volta ilk pili yapar: sürekli elektrik akımı mümkün olur.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1827</b><p>Georg Ohm, gerilim, akım ve direnç arasındaki ilişkiyi yayımlar: V = I · R.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1831</b><p>Michael Faraday elektromanyetik indüksiyonu keşfeder. Bu kartın bobini de bu ilkeyle çalışır.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1865</b><p>James Clerk Maxwell elektrik ve manyetizmayı tek bir teoride, Maxwell denklemlerinde birleştirir.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1876</b><p>Alexander Graham Bell telefonun patentini alır.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1883</b><p>Marmara Üniversitesi'nin temelini oluşturan okul kurulur. Logodaki 1883 bu tarihtir.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1887</b><p>Heinrich Hertz radyo dalgalarını deneyle gösterir. Frekansın birimi onun adını taşır.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1904</b><p>John Ambrose Fleming vakum tüplü diyotu icat eder.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1947</b><p>Bell Laboratuvarları'nda ilk transistör yapılır. Modern elektroniğin başlangıcıdır.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1958</b><p>Jack Kilby ilk entegre devreyi (çip) gösterir.</p></div></div>
+      <div class="olay"><div class="kutu"><b>1971</b><p>İlk ticari mikroişlemci Intel 4004 çıkar: tek çipte bir bilgisayarın beyni.</p></div></div>
+      <div class="olay"><div class="kutu"><b>2004</b><p>NFC Forum kurulur ve NFC standartlaşır.</p></div></div>
+      <div class="olay"><div class="kutu"><b>Bugün</b><p>Elindeki kart telefonunun alanından enerji topluyor. Sıradaki buluş belki senden gelecek.</p></div></div>
+    </div>
+  </section>
+  <section>
+    <h2>Transistör</h2>
+    <div class="kutu bilgi"><h3>BJT transistör <span class="yon">3 BACAK</span></h3>
+      <p>Küçük bir baz akımıyla büyük bir kolektör akımını kontrol eder; <b>anahtar</b> veya <b>yükselteç</b> olarak çalışır. Bacakları: <b>Emiter (E)</b>, <b>Baz (B)</b>, <b>Kolektör (C)</b>. İki türü vardır: <b>NPN</b> ve <b>PNP</b>.</p>
+      <ul><li>Bacak sırası kılıfa ve modele göre değişir. Örnek: BC547'de düz yüz sana bakarken soldan sağa <b>C–B–E</b>. Her zaman veri sayfasına bak.</li></ul></div>
+    <div class="kutu bilgi"><h3>Ölçü aletiyle bacakları bulma <span class="yon">DİYOT MODU</span></h3>
+      <ol><li>Ölçü aletini <b>diyot moduna</b> al.</li>
+      <li>Bir probu bir bacakta sabit tut, diğer probla öteki iki bacağa sırayla dokun. <b>İkisinde de ≈ 0,6–0,7 V</b> okuyorsan sabit tuttuğun bacak <b>BAZ</b>'dır. Okuma yoksa başka bacağı sabitleyip tekrar dene.</li>
+      <li>Bazdaki prob <b>kırmızı</b> ise transistör <b>NPN</b>, <b>siyah</b> ise <b>PNP</b>'dir.</li>
+      <li>İki okumadan <b>biraz daha yüksek</b> olan baz–<b>emiter</b>, biraz düşük olan baz–<b>kolektör</b> bacağıdır (fark birkaç milivolttur).</li>
+      <li>Ölçü aletinde <b>hFE soketi</b> varsa transistörü doğru takınca kazancı (ör. 100–400) okursun; yanlış takınca çok düşük değer çıkar.</li></ol></div>
+    <div class="kutu bilgi"><h3>MOSFET <span class="yon">3 BACAK</span></h3>
+      <p>Gerilimle kontrol edilen transistör: <b>Gate (G)</b>, <b>Drain (D)</b>, <b>Source (S)</b>. Gate statik elektriğe çok hassastır; dokunmadan önce topraklan. Çoğu güç MOSFET'inde D ile S arasında bir gövde diyotu vardır; diyot modunda tek yönde ölçülür.</p></div>
+  </section>
+</div>
+
+<!-- ======================= PCB NEDİR ======================= -->
+<div class="gorunum" id="g-pcb" hidden>
+  <section>
+    <h2>Bu kart nasıl üretilir?</h2>
+    <div class="kutu ic pcb-anim">
+      <svg viewBox="0 0 856 540" id="pa" aria-label="Kartın üretim aşamaları">
+        <rect class="fr4" x="4" y="4" width="848" height="532" rx="30"/>
+        <rect class="bakirK" x="4" y="4" width="848" height="532" rx="30"/>
+        <rect class="maske" x="4" y="4" width="848" height="532" rx="30"/>
+        <g>
+          <rect class="yol" pathLength="1" x="42" y="42" width="456" height="456"/>
+          <rect class="yol" pathLength="1" x="56" y="56" width="428" height="428"/>
+          <rect class="yol" pathLength="1" x="70" y="70" width="400" height="400"/>
+          <rect class="yol" pathLength="1" x="84" y="84" width="372" height="372"/>
+          <path class="yol ince" pathLength="1" d="M150 150 V400 H200 M390 150 V400 H340 M200 400 H340 M120 430 H420"/>
+        </g>
+        <g class="silk s1"><rect x="160" y="160" width="220" height="220" fill="#f4f4f0"/>
+          <g fill="#1f6b3d"><rect x="172" y="172" width="54" height="54"/><rect x="314" y="172" width="54" height="54"/><rect x="172" y="314" width="54" height="54"/>
+          <rect x="184" y="184" width="30" height="30" fill="#f4f4f0"/><rect x="326" y="184" width="30" height="30" fill="#f4f4f0"/><rect x="184" y="326" width="30" height="30" fill="#f4f4f0"/>
+          <rect x="240" y="240" width="60" height="60" rx="8"/><rect x="250" y="180" width="20" height="20"/><rect x="290" y="210" width="14" height="14"/><rect x="320" y="250" width="20" height="20"/><rect x="250" y="320" width="20" height="20"/><rect x="300" y="330" width="40" height="14"/><rect x="190" y="250" width="16" height="30"/></g></g>
+        <g class="silk s2"><circle cx="685" cy="140" r="75" fill="none" stroke="#f4f4f0" stroke-width="10"/><circle cx="685" cy="140" r="48" fill="#f4f4f0"/>
+          <text x="685" y="158" text-anchor="middle" font-size="52" font-weight="900" fill="#1f6b3d" font-family="Georgia,serif" font-style="italic">m</text></g>
+        <g class="silk s3" fill="#f4f4f0" font-family="system-ui,Arial,sans-serif" font-weight="800" text-anchor="middle">
+          <text x="685" y="265" font-size="25">MARMARA ÜNİVERSİTESİ</text><text x="685" y="300" font-size="21">TEKNOLOJİ FAKÜLTESİ</text>
+          <text x="685" y="350" font-size="19">ELEKTRİK-ELEKTRONİK</text><text x="685" y="378" font-size="19">MÜHENDİSLİĞİ</text></g>
+        <g class="silk s4" fill="#f4f4f0" font-family="system-ui,Arial,sans-serif" font-weight="800" text-anchor="middle">
+          <text x="685" y="440" font-size="17">TELEFONUNU QR'A DOKUNDUR</text><text x="685" y="475" font-size="17">DOKUN • YAN • KEŞFET</text>
+          <circle cx="812" cy="44" r="14" fill="#d9cfa8"/></g>
+        <g class="eleman">
+          <rect x="190" y="388" width="22" height="14" fill="#c8a56a"/><rect x="238" y="388" width="22" height="14" fill="#c8a56a"/><rect x="286" y="388" width="22" height="14" fill="#c8a56a"/>
+          <rect x="318" y="384" width="18" height="24" fill="#222"/><rect x="350" y="388" width="22" height="14" fill="#c8a56a"/>
+          <rect x="120" y="130" width="22" height="12" fill="#222"/><rect x="398" y="130" width="22" height="12" fill="#222"/><rect x="120" y="398" width="22" height="12" fill="#222"/><rect x="398" y="398" width="22" height="12" fill="#222"/>
+          <circle class="pled" cx="150" cy="150" r="11"/><circle class="pled" cx="390" cy="150" r="11"/><circle class="pled" cx="150" cy="390" r="11"/><circle class="pled" cx="390" cy="390" r="11"/></g>
+      </svg>
+      <div class="adim-yazi" id="paYazi">Başlatmak için dokun</div>
+      <div class="satir" style="justify-content:center"><button class="kbtn ana" id="paBasla" type="button">▶ Kartı üret</button></div>
+    </div>
+  </section>
+  <section>
+    <h2>PCB nedir?</h2>
+    <div class="kutu bilgi"><p><b>PCB (baskılı devre kartı)</b>, elektronik parçaları hem tutan hem de birbirine bağlayan karttır. Kablolar yerine kartın üzerindeki ince <b>bakır yollar</b> akımı taşır. Telefonundan çamaşır makinesine kadar neredeyse her cihazın içinde bir PCB vardır.</p></div>
+    <div class="kutu bilgi"><h3>Katmanları</h3>
+      <ul><li><b>Taban (FR-4):</b> Cam elyaf ve epoksiden yapılan sert, yalıtkan levha.</li>
+      <li><b>Bakır:</b> Yolların yapıldığı ince iletken katman. Bu kartta iki yüzde bakır var.</li>
+      <li><b>Lehim maskesi:</b> Yolları kaplayan koruyucu boya; PCB'lerin yeşil rengi buradan gelir.</li>
+      <li><b>Silkscreen:</b> Üstteki beyaz yazılar, logolar ve parça isimleri.</li>
+      <li><b>Via:</b> İki yüzdeki yolları birbirine bağlayan, içi kaplanmış küçük delik.</li></ul></div>
+    <div class="kutu bilgi"><h3>Nasıl üretilir?</h3>
+      <ol><li>Devre bir programda (Altium, KiCad…) çizilir.</li>
+      <li>Tasarım, her katmanın çizimi olan <b>Gerber</b> dosyalarına dönüştürülür.</li>
+      <li>Üretici bakır kaplı levhada istenmeyen bakırı <b>aşındırarak</b> sadece yolları bırakır.</li>
+      <li>Delikler delinir, lehim maskesi sürülür, yazılar basılır.</li>
+      <li>Parçalar <b>lehimlenir</b>; bu karttaki gibi minik SMD parçalar genelde makineyle dizilir.</li></ol></div>
+    <div class="kutu bilgi"><h3>SMD ve THT</h3>
+      <p><b>THT</b> parçaların bacakları kartın deliklerinden geçer. <b>SMD</b> parçalar ise kartın yüzeyine lehimlenir, çok daha küçüktür. Bu karttaki bütün parçalar SMD; en büyüğü 3 mm bile değil.</p></div>
+  </section>
+</div>
+
+<!-- ======================= HAYVAN ARKADAŞ ======================= -->
+<div class="gorunum" id="g-hayvan" hidden>
+  <section>
+    <h2>Hayvan arkadaş</h2>
+    <p class="aciklama">Bir hayvan seç; ekranda kendi kendine dolaşsın. Dokunursan zıplar. Temayı değiştirince üstündeki aksesuar da değişir. Yeni hayvanlar XP topladıkça açılır.</p>
+    <div class="satir" style="margin-bottom:12px"><button class="kbtn ana" id="hvAcKapa" type="button">Hayvanı göster</button><span class="durum" id="hvDurum"></span></div>
+    <div class="hayvan-liste" id="hayvanListe"></div>
   </section>
 </div>
 </main>
@@ -964,12 +1310,36 @@ textarea{min-height:64px;resize:vertical}
 <div id="salterIz"></div>
 <button id="salterYedek" type="button">Bulamadın mı? Işıkları aç</button>
 <canvas id="konfeti"></canvas>
+<div class="arka" id="arka"></div>
+<div class="alt-panel" id="temaPanel" role="dialog" aria-label="Tema seç">
+  <div class="panel-bas"><b>Tema seç</b><button class="kbtn" type="button" data-kapat>Kapat</button></div>
+  <div class="tema-liste" id="temaPanelListe"></div>
+</div>
+<div class="yan-menu" id="yanMenu" role="dialog" aria-label="Menü">
+  <div class="panel-bas"><b>Menü</b><button class="kbtn" type="button" data-kapat>Kapat</button></div>
+  <button class="kutu menu-oge" type="button" data-menu="hesap"><span class="em">🧮</span><span><b>Hesap makinesi</b><small>Direnç renk kodu · bilimsel hesap</small></span></button>
+  <button class="kutu menu-oge" type="button" data-menu="rehber"><span class="em">📚</span><span><b>Elektronik rehberi</b><small>Elemanlar, yönleri, transistör ölçümü</small></span></button>
+  <button class="kutu menu-oge" type="button" data-menu="pcb"><span class="em">🟩</span><span><b>PCB nedir?</b><small>Kart nasıl üretilir, animasyonlu</small></span></button>
+  <button class="kutu menu-oge" type="button" data-menu="hayvan"><span class="em">🐾</span><span><b>Hayvan arkadaş</b><small>Ekranda dolaşan minik dostlar</small></span></button>
+</div>
+<div id="kisaKart" aria-hidden="true">
+  <svg viewBox="0 0 300 190">
+    <rect x="4" y="4" width="292" height="182" rx="14" fill="#1f6b3d" stroke="#0e3b22" stroke-width="3"/>
+    <g fill="none" stroke="#c9a24a" stroke-width="3"><rect x="18" y="18" width="150" height="150"/><rect x="26" y="26" width="134" height="134"/><rect x="34" y="34" width="118" height="118"/><rect x="42" y="42" width="102" height="102"/></g>
+    <rect x="68" y="68" width="50" height="50" fill="#f4f4f0"/>
+    <circle class="kled" cx="58" cy="58" r="8"/><circle class="kled" cx="128" cy="58" r="8"/><circle class="kled" cx="58" cy="128" r="8"/><circle class="kled" cx="128" cy="128" r="8"/>
+    <g class="kv"><path d="M58 40 l-6 -12 M140 50 l12 -8 M46 136 l-12 6 M138 136 l10 10"/></g>
+    <text x="232" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#ffe26a" font-family="system-ui,sans-serif">KISA</text>
+    <text x="232" y="110" text-anchor="middle" font-size="16" font-weight="800" fill="#ffe26a" font-family="system-ui,sans-serif">DEVRE!</text>
+  </svg>
+</div>
 <div id="terminal" role="dialog" aria-label="Terminal">
-  <button id="tKapat" type="button">çıkış</button>
+  <div id="tUst"><span>EEM@KART · TERMİNAL</span><button id="tKapat" type="button">çıkış</button></div>
   <div id="tCikti"></div>
   <div id="tSatir"><span>eem@kart:~$</span><input id="tGiris" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Komut"></div>
 </div>
 <div id="osiloSerit"><canvas id="osiloCanvas"></canvas></div>
+<div id="hayvan" aria-label="Hayvan arkadaş"><span class="hv"></span><span class="aks"></span></div>
 
 <script>
 /* =====================================================================
@@ -1029,6 +1399,7 @@ textarea{min-height:64px;resize:vertical}
     { id:'meydan',  em:'🔥', ad:'Meydan okuyucu',   ac:'Günün meydan okumasını 3 gün üst üste bildin.' },
     { id:'meydanci',em:'⚔️', ad:'Düellocu',         ac:'Bir arkadaşına meydan okudun.' },
     { id:'duello',  em:'🏆', ad:'Düello galibi',    ac:'Bir meydan okumayı kazandın.' },
+    { id:'hayvan',  em:'🐾', ad:'Can dostu',        ac:'Bir hayvan arkadaş edindin.' },
     { id:'kart5',   em:'🥉', ad:'Kart dostu',       ac:'Kartını 5 kez okuttun.' },
     { id:'kart10',  em:'🥈', ad:'Kart kurdu',       ac:'Kartını 10 kez okuttun.' },
     { id:'kart25',  em:'🥇', ad:'Kartsız olmaz',    ac:'Kartını 25 kez okuttun.' }
@@ -1075,7 +1446,7 @@ textarea{min-height:64px;resize:vertical}
       setTimeout(() => { bildir('🎉 Terfi! Yeni unvanın: ' + u[2] + ' ' + u[1], 3600); ton(660, .1); setTimeout(() => ton(880, .1), 120); setTimeout(() => ton(1100, .2), 240); }, 1500);
     }
   }
-  function xpVer(n){ K.xp = (K.xp || 0) + n; kaydet(); xpCiz(); }
+  function xpVer(n){ K.xp = (K.xp || 0) + n; kaydet(); xpCiz(); try { hayvanKontrol(); } catch(e){} }
 
   // Günlük ziyaret
   (function(){
@@ -1131,22 +1502,6 @@ textarea{min-height:64px;resize:vertical}
   if (guvenli(SITE.bolumSitesi)) link('Bölüm web sitesi', SITE.bolumSitesi, 'web', true);
   const adlar = { instagram:'Instagram', youtube:'YouTube', linkedin:'LinkedIn', x:'X' };
   Object.keys(adlar).forEach(k => { if (guvenli(SITE.sosyal[k])) link(adlar[k], SITE.sosyal[k], k); });
-  const r0 = document.createElement('button'); r0.type = 'button'; r0.className = 'btn tam';
-  r0.innerHTML = ikon.rehber; r0.appendChild(document.createTextNode('Rehbere kaydet'));
-  r0.addEventListener('click', () => {
-    const R = SITE.rehber, s = ['BEGIN:VCARD','VERSION:3.0','FN:' + R.ad, 'ORG:' + R.kurum + ';' + R.birim];
-    if (R.telefon) s.push('TEL;TYPE=WORK:' + R.telefon);
-    if (R.eposta)  s.push('EMAIL:' + R.eposta);
-    if (R.adres)   s.push('ADR;TYPE=WORK:;;' + R.adres + ';;;;');
-    if (R.web)     s.push('URL:' + R.web);
-    s.push('END:VCARD');
-    const blob = new Blob([s.join('\r\n')], {type:'text/vcard'});
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Marmara-EEM.vcf';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    bildir('Kişi kartı indirildi, açınca rehbere eklenir.');
-  });
-  $('btnler').appendChild(r0);
 
   const sahne = $('sahne'); sahne.classList.add('oyna');
   sahne.addEventListener('click', () => sahne.classList.toggle('oyna'));
@@ -1164,7 +1519,10 @@ textarea{min-height:64px;resize:vertical}
     gumus:'linear-gradient(135deg,#ffffff,#aeb8c3 50%,#f5f7fa)', altin:'linear-gradient(135deg,#0d0b07 45%,#e6b84a 45% 60%,#0d0b07 60%)',
     elmas:'conic-gradient(#2b7fff,#9b5cff,#ff5cb8,#ffb84d,#3fd2a0,#2b7fff)', super:'radial-gradient(ellipse at 50% 120%,#36e3ff 0 20%,#05010f 60%)' };
   function temaListeCiz(){
-    const kap = $('temaListe'); if (!kap) return; kap.innerHTML = '';
+    ['temaListe', 'temaPanelListe'].forEach(kid => temaListeDoldur($(kid)));
+  }
+  function temaListeDoldur(kap){
+    if (!kap) return; kap.innerHTML = '';
     TEMALAR.concat(KILITLI_TEMALAR).forEach(t => {
       const kilitli = t.gerek !== undefined && !temaAcik(t);
       const b = document.createElement('button'); b.type = 'button'; b.className = 'kutu tema-kart' + (kilitli ? ' kilitli' : '');
@@ -1173,7 +1531,7 @@ textarea{min-height:64px;resize:vertical}
       const ad = document.createElement('b'); ad.textContent = (kilitli ? '🔒 ' : '') + t.etiket;
       const sm = document.createElement('small'); sm.textContent = kilitli ? gerekYazi(t) : (tema === t.ad ? 'Şu an açık' : 'Dokun ve kullan');
       b.append(o, ad, sm);
-      b.addEventListener('click', () => { if (kilitli){ bildir('🔒 ' + t.etiket + ': ' + gerekYazi(t) + ' gerekiyor.'); return; } temaSec(t.ad); temaListeCiz(); });
+      b.addEventListener('click', () => { if (kilitli){ bildir('🔒 ' + t.etiket + ': ' + gerekYazi(t) + ' gerekiyor.'); return; } temaSec(t.ad); temaListeCiz(); bildir('🎨 Tema: ' + t.etiket, 1400); });
       kap.appendChild(b);
     });
   }
@@ -1190,21 +1548,55 @@ textarea{min-height:64px;resize:vertical}
   if (!temalar().some(t => t.ad === tema)) tema = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'acik' : 'koyu';
   function temaUygula(){
     document.documentElement.setAttribute('data-tema', tema);
-    const L = temalar(), i = L.findIndex(t => t.ad === tema), sonraki = L[(i + 1) % L.length];
-    btn.textContent = '◐ ' + sonraki.etiket;
+    const t = TEMALAR.concat(KILITLI_TEMALAR).find(x => x.ad === tema) || TEMALAR[0];
+    btn.innerHTML = ''; const n = document.createElement('span'); n.className = 'nokta'; n.style.background = ORNEK[t.ad] || 'var(--vurgu)';
+    btn.append(n, document.createTextNode(t.etiket + ' ▾'));
+    btn.setAttribute('aria-label', 'Tema: ' + t.etiket + '. Değiştirmek için dokun.');
+    try { hayvanAksesuar(); } catch(e){}
   }
   function temaSec(t){ tema = t; try { localStorage.setItem('tema', t); } catch(e){} temaUygula(); }
-  btn.addEventListener('click', () => { const L = temalar(), i = L.findIndex(t => t.ad === tema); temaSec(L[(i + 1) % L.length].ad); });
+  /* Kart sahibi: siteye en az bir kez kartı okutarak gelmiş telefon */
+  const kartSahibi = () => !SITE.kartKilidi || !!(K.kartSahibi || K.rozet.kart);
+  const KILITLI_GORUNUM = ['oyunlar', 'kasa', 'rozetler', 'hesap', 'rehber', 'pcb', 'hayvan'];
+  const MENU_GORUNUM = ['hesap', 'rehber', 'pcb', 'hayvan'];
+  function kilitBildir(){ bildir('🔒 Kart sahiplerine özel. Kartını telefonuna dokundur.', 2600); }
+  /* Panel ve menü */
+  const arka = $('arka');
+  function panelKapat(){ arka.classList.remove('acik'); $('temaPanel').classList.remove('acik'); $('yanMenu').classList.remove('acik'); }
+  function temaPanelAc(){ temaListeCiz(); arka.classList.add('acik'); $('yanMenu').classList.remove('acik'); $('temaPanel').classList.add('acik'); }
+  // Üstteki tema kutusu: dokununca doğrudan sıradaki temaya geç
+  btn.addEventListener('click', () => {
+    if (!kartSahibi()){ kilitBildir(); return; }
+    const L = temalar(), i = L.findIndex(t => t.ad === tema), s2 = L[(i + 1) % L.length];
+    temaSec(s2.ad); temaListeCiz(); bildir('🎨 ' + s2.etiket, 1100);
+  });
+  $('temaIkon').addEventListener('click', () => { if (!kartSahibi()){ kilitBildir(); return; } temaPanelAc(); });
+  $('menuBtn').addEventListener('click', () => { arka.classList.add('acik'); $('yanMenu').classList.add('acik'); });
+  arka.addEventListener('click', panelKapat);
+  document.querySelectorAll('[data-kapat]').forEach(b => b.addEventListener('click', panelKapat));
+  document.querySelectorAll('[data-menu]').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.menu; panelKapat();
+    git(m);
+  }));
   temaUygula(); try { K.temaAcik = K.temaAcik || {}; KILITLI_TEMALAR.forEach(t => { if (temaAcik(t)) K.temaAcik[t.ad] = 1; }); kaydet(); } catch(e){}
 
   /* ---------- Sekmeler ---------- */
-  const GORUNUMLER = ['ana','oyunlar','kasa','rozetler'];
+  const GORUNUMLER = ['ana','oyunlar','kasa','rozetler','hesap','rehber','pcb','hayvan','kilit'];
+  let duelloOyun = null;   // kartsız kişi meydan okumayı kabul edince sadece o oyun açılır
   function git(g, kaydir){
-    if (GORUNUMLER.indexOf(g) === -1) g = 'ana';
-    GORUNUMLER.forEach(x => { $('g-' + x).hidden = x !== g; });
+    if (GORUNUMLER.indexOf(g) === -1 || g === 'kilit') g = 'ana';
+    let goster = g;
+    const serbest = g === 'oyunlar' && duelloOyun;
+    if (KILITLI_GORUNUM.indexOf(g) !== -1 && !kartSahibi() && !serbest) goster = 'kilit';
+    GORUNUMLER.forEach(x => { $('g-' + x).hidden = x !== goster; });
     document.querySelectorAll('.sekme').forEach(b => b.setAttribute('aria-current', b.dataset.git === g ? 'page' : 'false'));
+    document.querySelectorAll('[data-menu]').forEach(b => b.setAttribute('aria-current', b.dataset.menu === g ? 'page' : 'false'));
+    $('menuBtn').classList.toggle('aktif', MENU_GORUNUM.indexOf(g) !== -1);
+    document.querySelector('.oyun-liste').hidden = !kartSahibi();
+    if (goster === 'kilit'){ window.scrollTo(0, 0); return; }
     try { history.replaceState(null, '', g === 'ana' ? location.pathname : '#' + g); } catch(e){}
     if (g === 'rozetler'){ rozetCiz(); temaListeCiz(); }
+    if (g === 'hayvan'){ hayvanListeCiz(); hvDurumCiz(); }
     if (kaydir !== false) window.scrollTo(0, 0);
   }
   document.querySelectorAll('.sekme').forEach(b => b.addEventListener('click', () => git(b.dataset.git)));
@@ -1755,11 +2147,12 @@ textarea{min-height:64px;resize:vertical}
   function paylasCiz(kapId, oyun, kod, skor){
     const kap = $(kapId); kap.innerHTML = '';
     if (duello && duello.oyun === oyun && duello.kod === kod){
-      const d = duello; duello = null; $('duelloBant').hidden = true;
+      const d = duello; duello = null; $('duelloBant').hidden = true; duelloOyun = null;
       const p = document.createElement('p'); p.className = 'qsoru'; p.style.margin = '12px 0 4px';
       p.textContent = 'Meydan okuyan: ' + d.skor + '/5 · Sen: ' + skor + '/5 → ' + (skor > d.skor ? 'Kazandın! 🏆' : skor === d.skor ? 'Berabere 🤝' : 'Bu sefer o kazandı. Rövanş için sen de meydan oku!');
       kap.appendChild(p);
       if (skor > d.skor) rozetVer('duello');
+      if (!kartSahibi()){ const n = document.createElement('p'); n.className = 'duello-not'; n.textContent = 'Daha fazla oyun, Gizli Kasa ve rozetler için bir Dokun-Yan NFC Kart\'ı okutman gerekiyor.'; kap.appendChild(n); }
     }
     const url = TABAN + '#meydan=' + oyun + '-' + kod + '-' + skor;
     const metin = 'Dokun-Yan NFC Kart · ' + OYUN_AD[oyun] + ': ' + skor + '/5 yaptım. Aynı sorularla beni geçebilir misin?';
@@ -1799,13 +2192,339 @@ textarea{min-height:64px;resize:vertical}
     const d = duello;
     if (d.oyun === 'quiz'){ quizHazirla(d.kod.split('.').map(Number)); $('quiz').scrollIntoView({ behavior:'smooth', block:'start' }); }
     else {
-      git('oyunlar');
+      duelloOyun = d.oyun; git('oyunlar');
       const k = document.querySelector('.oyun-kart[data-oyun="' + d.oyun + '"]'); k.click();
       if (d.oyun === 'ariza') arizaBasla(d.kod.split('.').map(Number)); else osilBasla(+d.kod);
     }
     $('duelloBant').hidden = true;
   });
   $('kariyer').addEventListener('click', () => git('rozetler'));
+  $('kilitDon').addEventListener('click', () => git('ana'));
+  let sifirOnay = 0;
+  $('sifirla').addEventListener('click', () => {
+    if (Date.now() - sifirOnay > 4000){ sifirOnay = Date.now(); $('sifirla').textContent = 'Emin misin? Silmek için tekrar dokun'; bildir('Rozetler, XP ve kart sahipliği silinecek.'); return; }
+    try { localStorage.removeItem('eemKart'); localStorage.removeItem('tema'); localStorage.removeItem('rekor'); } catch(e){}
+    location.href = location.pathname;
+  });
+
+  /* ======================= HESAP MAKİNESİ ======================= */
+  const ALTIN = ['Altın', '#c9a227'], GUMUS = ['Gümüş', '#c4c4c4'];
+  const TOL = [['Kahve', 1], ['Kırmızı', 2], ['Yeşil', 0.5], ['Mavi', 0.25], ['Mor', 0.1], ['Gri', 0.05], ['Altın', 5], ['Gümüş', 10]];
+  let bantSayi = 4, bantlar = { 4: [4, 7, 2, 6], 5: [1, 0, 0, 1, 0] };
+  const renkHex = ad => ad === 'Altın' ? ALTIN[1] : ad === 'Gümüş' ? GUMUS[1] : RENK.find(r => r[0] === ad)[1];
+  function ohmYaz(v){
+    const f = (x, b) => String(+x.toPrecision(4)).replace('.', ',') + ' ' + b;
+    if (v >= 1e9) return f(v / 1e9, 'GΩ'); if (v >= 1e6) return f(v / 1e6, 'MΩ'); if (v >= 1e3) return f(v / 1e3, 'kΩ'); return f(v, 'Ω');
+  }
+  function bantSecenekleri(tur, ilk){
+    if (tur === 'rakam') return RENK.map((r, i) => [r[0] + ' · ' + i, i]).slice(ilk ? 1 : 0);
+    if (tur === 'carpan') return RENK.map((r, i) => [r[0] + ' · ×' + ohmYaz(Math.pow(10, i)).replace(' ', ''), i]).concat([['Altın · ×0,1', 10], ['Gümüş · ×0,01', 11]]);
+    return TOL.map((t, i) => [t[0] + ' · ±%' + String(t[1]).replace('.', ','), i]);
+  }
+  function hcCiz(){
+    const kap = $('bantSec'); kap.innerHTML = '';
+    const turler = bantSayi === 4 ? ['rakam', 'rakam', 'carpan', 'tol'] : ['rakam', 'rakam', 'rakam', 'carpan', 'tol'];
+    const adlar = { rakam: 'rakam', carpan: 'çarpan', tol: 'tolerans' };
+    turler.forEach((tur, i) => {
+      const l = document.createElement('label'); l.textContent = (i + 1) + '. bant (' + adlar[tur] + ')';
+      const sel = document.createElement('select'); sel.setAttribute('aria-label', l.textContent);
+      bantSecenekleri(tur, i === 0).forEach(([t, v]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); });
+      sel.value = bantlar[bantSayi][i];
+      sel.addEventListener('change', () => { bantlar[bantSayi][i] = +sel.value; hcHesap(); });
+      kap.append(l, sel);
+    });
+    hcHesap();
+  }
+  function hcHesap(){
+    const b = bantlar[bantSayi], n = bantSayi === 4 ? 2 : 3;
+    let rakam = 0; for (let i = 0; i < n; i++) rakam = rakam * 10 + b[i];
+    const cI = b[n], carpan = cI === 10 ? 0.1 : cI === 11 ? 0.01 : Math.pow(10, cI), tol = TOL[b[n + 1]];
+    const v = rakam * carpan;
+    $('hcDeger').textContent = ohmYaz(v) + '  ±%' + String(tol[1]).replace('.', ',');
+    $('hcAralik').textContent = 'Gerçek değer ' + ohmYaz(v * (1 - tol[1] / 100)) + ' ile ' + ohmYaz(v * (1 + tol[1] / 100)) + ' arasında';
+    const renkler = []; for (let i = 0; i < n; i++) renkler.push(RENK[b[i]][1]);
+    renkler.push(cI === 10 ? ALTIN[1] : cI === 11 ? GUMUS[1] : RENK[cI][1]);
+    const ns = 'http://www.w3.org/2000/svg', svg = $('hcSvg'); svg.innerHTML = '';
+    const el = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); };
+    el('line', { x1:0, y1:45, x2:360, y2:45, stroke:'#9a9a9a', 'stroke-width':5 });
+    el('rect', { x:70, y:18, width:220, height:54, rx:24, fill:bantSayi === 5 ? '#8fb6d8' : '#d9c08e', stroke:'#7a6a48', 'stroke-width':2 });
+    const adim = bantSayi === 4 ? 32 : 26;
+    renkler.forEach((h, i) => el('rect', { x:100 + i * adim, y:18, width:14, height:54, fill:h, stroke:'rgba(0,0,0,.25)' }));
+    el('rect', { x:256, y:18, width:12, height:54, fill:renkHex(tol[0]), stroke:'rgba(0,0,0,.25)' });
+  }
+  $('b4').addEventListener('click', () => { bantSayi = 4; $('b4').className = 'kbtn ana'; $('b5').className = 'kbtn'; hcCiz(); });
+  $('b5').addEventListener('click', () => { bantSayi = 5; $('b5').className = 'kbtn ana'; $('b4').className = 'kbtn'; hcCiz(); });
+  hcCiz();
+
+  // Bilimsel hesap makinesi (eval kullanmaz; kendi ayrıştırıcısı var)
+  const TUS = [['DEG','f'],['sin','f'],['cos','f'],['tan','f'],['⌫','op'],
+               ['ln','f'],['log','f'],['√','f'],['^','op'],['C','op'],
+               ['(','op'],[')','op'],['π','op'],['e','op'],['÷','op'],
+               ['7'],['8'],['9'],['x²','f'],['×','op'],
+               ['4'],['5'],['6'],['1/x','f'],['−','op'],
+               ['1'],['2'],['3'],['%','op'],['+','op'],
+               ['0'],[','],['ANS','f'],['(−)','f'],['=','ana']];
+  let hmI = '', hmAns = 0, hmDeg = true, hmBitti = false;
+  function hmGoster(son){ $('hmIfade').textContent = hmI || ' '; if (son !== undefined) $('hmSonuc').textContent = son; }
+  function sayiYaz(v){
+    if (!isFinite(v)) return 'Tanımsız';
+    if (Math.abs(v) < 1e-12) v = 0;
+    const a = Math.abs(v);
+    if (a !== 0 && (a >= 1e12 || a < 1e-7)) return v.toExponential(6).replace('.', ',').replace('e+', ' × 10^').replace('e-', ' × 10^-');
+    return String(+v.toPrecision(12)).replace('.', ',');
+  }
+  function hmHesapla(str){
+    const t = []; let i = 0; const s2 = str.replace(/,/g, '.');
+    while (i < s2.length){
+      const c = s2[i];
+      if (/[0-9.]/.test(c)){ let j = i; while (j < s2.length && /[0-9.]/.test(s2[j])) j++; const n = s2.slice(i, j); if ((n.match(/\./g) || []).length > 1) throw 0; t.push({ n: parseFloat(n) }); i = j; continue; }
+      const w = /^(sin|cos|tan|ln|log|ANS)/.exec(s2.slice(i)); if (w){ t.push({ f: w[1] }); i += w[1].length; continue; }
+      if ('+−×÷^()%²√πe'.indexOf(c) !== -1){ t.push({ o: c }); i++; continue; }
+      if (c === ' '){ i++; continue; }
+      throw 0;
+    }
+    let k = 0;
+    const bak = () => t[k], al = () => t[k++];
+    const basliyorMu = x => x && (x.n !== undefined || x.f || x.o === '(' || x.o === 'π' || x.o === 'e' || x.o === '√');
+    const aci = x => hmDeg ? x * Math.PI / 180 : x;
+    function ifade(){ let v = terim(); while (bak() && (bak().o === '+' || bak().o === '−')){ const o = al().o; const r = terim(); v = o === '+' ? v + r : v - r; } return v; }
+    function terim(){ let v = tekli();
+      for (;;){ const x = bak();
+        if (x && (x.o === '×' || x.o === '÷')){ al(); const r = tekli(); v = x.o === '×' ? v * r : v / r; }
+        else if (basliyorMu(x)) v = v * tekli();
+        else return v; } }
+    function tekli(){ const x = bak(); if (x && x.o === '−'){ al(); return -tekli(); } if (x && x.o === '+'){ al(); return tekli(); } return us(); }
+    function us(){ const b = sonek(); if (bak() && bak().o === '^'){ al(); return Math.pow(b, tekli()); } return b; }
+    function sonek(){ let v = temel(); while (bak() && (bak().o === '%' || bak().o === '²')){ v = al().o === '%' ? v / 100 : v * v; } return v; }
+    function parantez(){ if (bak() && bak().o === '('){ al(); const v = ifade(); if (bak() && bak().o === ')') al(); return v; } return sonek(); }
+    function temel(){
+      const x = al(); if (!x) throw 0;
+      if (x.n !== undefined) return x.n;
+      if (x.o === 'π') return Math.PI; if (x.o === 'e') return Math.E;
+      if (x.o === '('){ const v = ifade(); if (bak() && bak().o === ')') al(); return v; }
+      if (x.o === '√') return Math.sqrt(parantez());
+      if (x.f === 'ANS') return hmAns;
+      if (x.f){ const a = parantez();
+        return { sin: Math.sin(aci(a)), cos: Math.cos(aci(a)), tan: Math.tan(aci(a)), ln: Math.log(a), log: Math.log10(a) }[x.f]; }
+      throw 0;
+    }
+    const v = ifade(); if (k < t.length) throw 0; return v;
+  }
+  function tusBas(e){
+    const islem = ['+', '−', '×', '÷', '^', '%', '²'];
+    if (e === 'C'){ hmI = ''; hmGoster('0'); return; }
+    if (e === '⌫'){ hmI = hmI.replace(/(sin\(|cos\(|tan\(|ln\(|log\(|√\(|ANS)$|.$/, ''); hmGoster(); return; }
+    if (e === 'DEG'){ hmDeg = !hmDeg; document.querySelector('.tus[data-t="DEG"]').textContent = hmDeg ? 'DEG' : 'RAD'; return; }
+    if (e === '='){
+      if (!hmI) return;
+      try { const v = hmHesapla(hmI); hmAns = v; hmGoster(sayiYaz(v)); hmBitti = true; } catch(err){ hmGoster('Hata'); }
+      return;
+    }
+    if (hmBitti){ hmI = islem.indexOf(e) !== -1 || e === 'x²' ? 'ANS' : ''; hmBitti = false; }
+    const ekle = { sin:'sin(', cos:'cos(', tan:'tan(', ln:'ln(', log:'log(', '√':'√(', 'x²':'²', '1/x':'1÷(', '(−)':'−' }[e];
+    hmI += ekle !== undefined ? ekle : e; hmGoster();
+  }
+  TUS.forEach(([e, tip]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tus mono' + (tip ? ' ' + tip : ''); b.textContent = e; b.dataset.t = e;
+    b.addEventListener('click', () => tusBas(e)); $('tuslar').appendChild(b);
+  });
+  hmGoster('0');
+
+  /* ---------- Alet çantası ---------- */
+  const sayi = v => { const t = (v || '').toString().trim().replace(/\s/g, '').replace(',', '.'); if (!t) return null; const n = Number(t); return isFinite(n) ? n : NaN; };
+  const birimYaz = (v, b) => { const a = Math.abs(v);
+    const on = [[1e9,'G'],[1e6,'M'],[1e3,'k'],[1,''],[1e-3,'m'],[1e-6,'µ'],[1e-9,'n'],[1e-12,'p']];
+    if (v === 0) return '0 ' + b; for (const [k, o] of on) if (a >= k * 0.9995) return String(+(v / k).toPrecision(4)).replace('.', ',') + ' ' + o + b;
+    return String(+(v / 1e-12).toPrecision(4)).replace('.', ',') + ' p' + b; };
+  // Ohm yasası
+  $('ohHesap').addEventListener('click', () => {
+    let V = sayi($('ohV').value), I = sayi($('ohI').value), R = sayi($('ohR').value), P = sayi($('ohP').value);
+    if ([V, I, R, P].some(x => Number.isNaN(x))){ $('ohSonuc').textContent = 'Sayıları kontrol et (ondalık için virgül kullanabilirsin).'; return; }
+    if (I !== null) I /= 1000; if (P !== null) P /= 1000;
+    const dolu = [V, I, R, P].filter(x => x !== null).length;
+    if (dolu < 2){ $('ohSonuc').textContent = 'En az iki değer yaz.'; return; }
+    if (V !== null && I !== null){ R = V / I; P = V * I; }
+    else if (V !== null && R !== null){ I = V / R; P = V * I; }
+    else if (I !== null && R !== null){ V = I * R; P = V * I; }
+    else if (P !== null && V !== null){ I = P / V; R = V / I; }
+    else if (P !== null && I !== null){ V = P / I; R = V / I; }
+    else if (P !== null && R !== null){ I = Math.sqrt(P / R); V = I * R; }
+    const r = [['V', birimYaz(V, 'V')], ['I', birimYaz(I, 'A')], ['R', birimYaz(R, 'Ω')], ['P', birimYaz(P, 'W')]];
+    $('ohSonuc').innerHTML = ''; r.forEach(([a, d], i) => { const b = document.createElement('b'); b.textContent = a + ' = ' + d; $('ohSonuc').append(b); if (i < 3) $('ohSonuc').append(document.createTextNode('   ·   ')); });
+    xpVer(1);
+  });
+  $('ohTemiz').addEventListener('click', () => { ['ohV','ohI','ohR','ohP'].forEach(i => $(i).value = ''); $('ohSonuc').textContent = 'V = I · R · P = V · I'; });
+  // LED direnci
+  const E12S = [10,12,15,18,22,27,33,39,47,56,68,82];
+  function e12Ust(x){ for (let d = 1; d <= 1e6; d *= 10) for (const e of E12S){ const v = e * d / 10; if (v >= x * 0.999) return v; } return x; }
+  function ledHesap(){
+    const V = sayi($('ledV').value), Vf = sayi($('ledR').value), I = sayi($('ledI').value), N = Math.max(1, Math.round(sayi($('ledN').value) || 1));
+    const out = $('ledSonuc'); out.innerHTML = '';
+    if ([V, Vf, I].some(x => x === null || Number.isNaN(x)) || I <= 0){ out.textContent = 'Değerleri kontrol et.'; return; }
+    const kalan = V - Vf * N;
+    if (kalan <= 0){ out.textContent = 'Kaynak gerilimi yetmiyor: ' + N + ' LED için en az ' + String(+(Vf * N).toFixed(2)).replace('.', ',') + ' V\'tan fazlası gerekir.'; return; }
+    const R = kalan / (I / 1000), Rs = e12Ust(R), Ig = kalan / Rs, P = kalan * Ig;
+    const watt = P < 0.0625 ? '1/16 W' : P < 0.125 ? '1/8 W' : P < 0.25 ? '1/4 W' : P < 0.5 ? '1/2 W' : P < 1 ? '1 W' : '2 W veya üstü';
+    const sat = (a, b) => { const p = document.createElement('div'); const k = document.createElement('b'); k.textContent = a; p.append(k, document.createTextNode(' ' + b)); out.appendChild(p); };
+    sat('Gereken direnç:', birimYaz(R, 'Ω') + ' (R = (' + String(V).replace('.', ',') + ' − ' + N + ' × ' + String(Vf).replace('.', ',') + ') / ' + String(I).replace('.', ',') + ' mA)');
+    sat('Kullan:', birimYaz(Rs, 'Ω') + ' (bir üstteki standart E12 değeri)');
+    sat('Bu dirençle akım:', birimYaz(Ig, 'A') + ' · dirençte harcanan güç ' + birimYaz(P, 'W') + ' → en az ' + watt + ' direnç');
+  }
+  ['ledV','ledR','ledI','ledN'].forEach(i => $(i).addEventListener('input', ledHesap)); $('ledR').addEventListener('change', ledHesap); ledHesap();
+  // Kod çözücü
+  function kodCoz(){
+    const out = $('kdSonuc'); out.innerHTML = '';
+    const sat = (a, b) => { const p = document.createElement('div'); const k = document.createElement('b'); k.textContent = a; p.append(k, document.createTextNode(' ' + b)); out.appendChild(p); };
+    const d = $('kdDir').value.trim().toUpperCase(), k = $('kdKon').value.trim().toUpperCase();
+    if (d){
+      let v = null, acik = '';
+      if (/^\d*R\d*$/.test(d) && d !== 'R'){ v = parseFloat(d.replace('R', '.')); acik = 'R ondalık virgül yerine geçer'; }
+      else if (/^\d{3}$/.test(d)){ v = +d.slice(0, 2) * Math.pow(10, +d[2]); acik = d.slice(0, 2) + ' × 10^' + d[2]; }
+      else if (/^\d{4}$/.test(d)){ v = +d.slice(0, 3) * Math.pow(10, +d[3]); acik = d.slice(0, 3) + ' × 10^' + d[3] + ' (hassas, %1)'; }
+      sat('Direnç ' + d + ':', v === null || isNaN(v) ? 'tanınmadı (örnek: 103, 4R7, 1002)' : birimYaz(v, 'Ω') + ' · ' + acik);
+    }
+    if (k){
+      let v = null, acik = '';
+      if (/^\d{3}$/.test(k)){ v = +k.slice(0, 2) * Math.pow(10, +k[2]) * 1e-12; acik = k.slice(0, 2) + ' × 10^' + k[2] + ' pF'; }
+      else if (/^\d{1,2}$/.test(k)){ v = +k * 1e-12; acik = 'doğrudan pF'; }
+      else if (/^\d*N\d*$/.test(k) && k !== 'N'){ v = parseFloat(k.replace('N', '.')) * 1e-9; acik = 'N ondalık yerine geçer, nF'; }
+      sat('Kondansatör ' + k + ':', v === null || isNaN(v) ? 'tanınmadı (örnek: 104, 222, 47, 4N7)' : birimYaz(v, 'F') + ' · ' + acik);
+    }
+    if (!d && !k) out.textContent = 'Bir kod yaz.';
+  }
+  ['kdDir','kdKon'].forEach(i => $(i).addEventListener('input', kodCoz));
+  // Birim çevirici
+  const BIRIM = { 'Kapasite': [['pF',1e-12],['nF',1e-9],['µF',1e-6],['mF',1e-3],['F',1]], 'Direnç': [['mΩ',1e-3],['Ω',1],['kΩ',1e3],['MΩ',1e6]],
+                  'Akım': [['µA',1e-6],['mA',1e-3],['A',1]], 'Gerilim': [['mV',1e-3],['V',1],['kV',1e3]], 'Frekans': [['Hz',1],['kHz',1e3],['MHz',1e6],['GHz',1e9]],
+                  'Endüktans': [['nH',1e-9],['µH',1e-6],['mH',1e-3],['H',1]], 'Zaman': [['ns',1e-9],['µs',1e-6],['ms',1e-3],['s',1]] };
+  Object.keys(BIRIM).forEach(g => { const og = document.createElement('optgroup'); og.label = g;
+    BIRIM[g].forEach(([b]) => { const o = document.createElement('option'); o.value = g + '|' + b; o.textContent = b + ' (' + g.toLocaleLowerCase('tr') + ')'; og.appendChild(o); });
+    $('bcBirim').appendChild(og); });
+  $('bcBirim').value = 'Kapasite|nF';
+  function birimCevir(){
+    const v = sayi($('bcDeger').value), [g, b] = $('bcBirim').value.split('|'), kap = $('bcSonuc'); kap.innerHTML = '';
+    if (v === null || Number.isNaN(v)) return;
+    const taban = v * BIRIM[g].find(x => x[0] === b)[1];
+    BIRIM[g].forEach(([bb, k]) => { const d = document.createElement('div'); const sm = document.createElement('small'); sm.textContent = bb;
+      const x = +(taban / k).toPrecision(6), m = String(x).split('e');
+      d.append(sm, document.createTextNode(m.length > 1 ? m[0].replace('.', ',') + ' × 10^' + Number(m[1]) : String(x).replace('.', ','))); kap.appendChild(d); });
+  }
+  ['bcDeger','bcBirim'].forEach(i => { $(i).addEventListener('input', birimCevir); $(i).addEventListener('change', birimCevir); }); birimCevir();
+
+  /* ---------- Mühendis kimliği (PNG) ---------- */
+  $('kimlikAd').value = K.isim || '';
+  $('kimlikAd').addEventListener('input', () => { K.isim = $('kimlikAd').value.slice(0, 40); kaydet(); });
+  $('kimlikIndir').addEventListener('click', () => {
+    const cs = getComputedStyle(document.documentElement), r = n => cs.getPropertyValue(n).trim() || '#000';
+    const W = 1000, H = 630, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+    const zem = r('--kutu').indexOf('rgba') === 0 ? r('--zemin') : r('--kutu'), yz = r('--yazi'), vu = r('--vurgu'), so = r('--soluk'), ci = r('--cizgi');
+    c.fillStyle = r('--zemin'); c.fillRect(0, 0, W, H);
+    c.fillStyle = zem; c.beginPath(); c.roundRect ? c.roundRect(30, 30, W - 60, H - 60, 34) : c.rect(30, 30, W - 60, H - 60); c.fill();
+    c.strokeStyle = ci; c.lineWidth = 4; c.stroke();
+    c.strokeStyle = vu; c.globalAlpha = .45; c.lineWidth = 5; for (let i = 0; i < 4; i++) c.strokeRect(70 + i * 14, 150 + i * 14, 250 - i * 28, 250 - i * 28); c.globalAlpha = 1;
+    const x = XP => XP, xp = toplamXP(), u = UNVANLAR[unvanNo(xp)], hv = K.hv && K.hv.acik ? HAYVANLAR[K.hv.sec] : null;
+    c.font = '140px system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(hv ? hv.em : u[2], 195, 275); c.font = '60px system-ui, "Apple Color Emoji", "Noto Color Emoji", sans-serif'; c.fillText(AKS[tema] || '', 230, 185);
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    c.fillStyle = so; c.font = '600 24px monospace'; c.fillText('MARMARA EEM · DOKUN-YAN NFC KART', 380, 110);
+    c.fillStyle = yz; c.font = '800 58px system-ui, sans-serif'; c.fillText(K.isim || 'Kart sahibi', 380, 195);
+    c.fillStyle = vu; c.font = '700 40px system-ui, sans-serif'; c.fillText(u[2] + ' ' + u[1], 380, 255);
+    c.fillStyle = yz; c.font = '600 30px system-ui, sans-serif';
+    const sat = [['XP', String(xp)], ['Rozet', rozetSay() + ' / ' + ROZETLER.length], ['Kart okutma', String(K.kartSayisi || 0)], ['Günlük seri', seri() + ' gün']];
+    sat.forEach(([a, b], i) => { c.fillStyle = so; c.font = '500 24px system-ui, sans-serif'; c.fillText(a, 380 + (i % 2) * 280, 330 + Math.floor(i / 2) * 90);
+      c.fillStyle = yz; c.font = '800 38px system-ui, sans-serif'; c.fillText(b, 380 + (i % 2) * 280, 372 + Math.floor(i / 2) * 90); });
+    c.fillStyle = so; c.font = '500 22px monospace'; const t = new Date();
+    c.fillText('f = 13,56 MHz · L = 1,7 µH · ' + t.getDate() + '.' + (t.getMonth() + 1) + '.' + t.getFullYear(), 380, 545);
+    cv.toBlob(b => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'Muhendis-Kimligi.png';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); bildir('🪪 Kimliğin indirildi.'); }, 'image/png');
+  });
+
+  /* ======================= PCB ANİMASYONU ======================= */
+  const PA_ADIM = [[0, 'a1', '1 · Bomboş bakır kaplı plaket'], [1700, 'a2', '2 · Fazla bakır aşındırılır, geriye sadece yollar ve bobin kalır'],
+                   [4200, 'a3', '3 · Lehim maskesi sürülür: kart yeşile döner'], [5600, 'a4', '4 · Beyaz yazılar, logo ve QR basılır'],
+                   [7700, 'a5', '5 · Parçalar dizilir ve lehimlenir'], [9200, 'a6', '6 · Telefonu yaklaştır: LED\'ler yanar! 🎉']];
+  let paZaman = [];
+  function paOynat(){
+    const pa = $('pa'); paZaman.forEach(clearTimeout); paZaman = [];
+    pa.setAttribute('class', ''); void pa.getBBox();
+    PA_ADIM.forEach(([t, c, y]) => paZaman.push(setTimeout(() => { pa.classList.add(c); yaz('paYazi', y); if (c === 'a6') ton(880, .2); }, t + 50)));
+    $('paBasla').textContent = '↻ Tekrar oynat';
+  }
+  $('paBasla').addEventListener('click', paOynat);
+  $('pa').addEventListener('click', paOynat);
+
+  /* ======================= HAYVAN ARKADAŞ ======================= */
+  const HAYVANLAR = [
+    { em:'🐔', ad:'Tavuk', xp:0 }, { em:'🐈', ad:'Kedi', xp:0 }, { em:'🐕', ad:'Köpek', xp:0 },
+    { em:'🐑', ad:'Koyun', xp:100 }, { em:'🐐', ad:'Keçi', xp:200 }, { em:'🐄', ad:'İnek', xp:300, hiz:.8 },
+    { em:'🦆', ad:'Ördek', xp:400 }, { em:'🐇', ad:'Tavşan', xp:550, hiz:1.6 }, { em:'🐢', ad:'Kaplumbağa', xp:700, hiz:.35 },
+    { em:'🐸', ad:'Kurbağa', xp:850, hiz:1.3 }, { em:'🦔', ad:'Kirpi', xp:1000, hiz:.7 }, { em:'🦊', ad:'Tilki', xp:1200, hiz:1.4 },
+    { em:'🦉', ad:'Baykuş', xp:1400 }, { em:'🐧', ad:'Penguen', xp:1600, hiz:.7 }, { em:'🐿️', ad:'Sincap', xp:1800, hiz:1.7 },
+    { em:'🐎', ad:'At', xp:2000, hiz:1.8 }, { em:'🐻', ad:'Ayı', xp:2200, hiz:.8 }, { em:'🐘', ad:'Fil', xp:2500, hiz:.6 },
+    { em:'🦁', ad:'Aslan', xp:2800, hiz:1.2 }, { em:'🐉', ad:'Ejderha', xp:'hepsi', hiz:1.5 }
+  ];
+  const AKS = { koyu:'🎓', acik:'👓', osilo:'🎧', sakiz:'🎀', ozalit:'📐', lcd:'🕹️', bakir:'⛑️', gumus:'🥈', altin:'👑', elmas:'💎', super:'🧲' };
+  K.hv = K.hv || { acik: false, sec: 0 };
+  const hvAcikMi = h => h.xp === 'hepsi' ? rozetSay() >= ROZETLER.length : toplamXP() >= h.xp;
+  const hvEl = $('hayvan'), hvSpan = hvEl.querySelector('.hv');
+  let hvX = 60, hvY = 300, hvTx = 60, hvTy = 300, hvBekle = 0, hvSon = 0, hvRaf = null, hvSag = false;
+  function hayvanAksesuar(){ hvEl.querySelector('.aks').textContent = AKS[tema] || ''; }
+  function hedefSec(){ hvTx = 10 + Math.random() * Math.max(40, innerWidth - 60); hvTy = innerHeight * .3 + Math.random() * Math.max(40, innerHeight * .7 - 70); }
+  function hayvanAdim(now){
+    const dt = Math.min(.05, (now - (hvSon || now)) / 1000); hvSon = now;
+    if (!document.hidden){
+      if (hvBekle > 0){ hvBekle -= dt; if (hvBekle <= 0) { hedefSec(); hvEl.classList.add('yuru'); } }
+      else {
+        const dx = hvTx - hvX, dy = hvTy - hvY, d = Math.hypot(dx, dy), v = 46 * (HAYVANLAR[K.hv.sec].hiz || 1);
+        if (d < 3){ hvBekle = 1 + Math.random() * 3; hvEl.classList.remove('yuru'); }
+        else { hvX += dx / d * v * dt; hvY += dy / d * v * dt; const sag = dx > 0; if (sag !== hvSag){ hvSag = sag; hvSpan.style.transform = sag ? 'scaleX(-1)' : 'none'; } }
+      }
+      hvEl.style.transform = 'translate(' + Math.round(hvX) + 'px,' + Math.round(hvY) + 'px)';
+    }
+    hvRaf = requestAnimationFrame(hayvanAdim);
+  }
+  function hayvanBaslat(){
+    const h = HAYVANLAR[K.hv.sec]; hvSpan.textContent = h.em; hayvanAksesuar();
+    hvEl.style.display = 'block'; hvX = innerWidth / 2; hvY = innerHeight * .75; hedefSec(); hvEl.classList.add('yuru');
+    cancelAnimationFrame(hvRaf); hvSon = 0; hvRaf = requestAnimationFrame(hayvanAdim);
+  }
+  function hayvanDurdur(){ cancelAnimationFrame(hvRaf); hvEl.style.display = 'none'; }
+  hvEl.addEventListener('click', () => {
+    hvEl.classList.remove('zipla'); void hvEl.offsetWidth; hvEl.classList.add('zipla'); setTimeout(() => hvEl.classList.remove('zipla'), 520);
+    const k = document.createElement('div'); k.className = 'kalp'; k.textContent = '❤️'; k.style.left = (hvX + 12) + 'px'; k.style.top = (hvY - 10) + 'px';
+    document.body.appendChild(k); setTimeout(() => k.remove(), 1000); ton(1200, .08, 'sine');
+  });
+  function hayvanListeCiz(){
+    const kap = $('hayvanListe'); kap.innerHTML = '';
+    HAYVANLAR.forEach((h, i) => {
+      const acik = hvAcikMi(h);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'kutu hayvan-kart' + (acik ? '' : ' kilitli');
+      b.setAttribute('aria-pressed', K.hv.sec === i && K.hv.acik ? 'true' : 'false');
+      const e = document.createElement('span'); e.className = 'em'; e.textContent = h.em;
+      const a = document.createElement('b'); a.textContent = h.ad;
+      const sm = document.createElement('small'); sm.textContent = acik ? (K.hv.sec === i && K.hv.acik ? 'Dolaşıyor' : 'Seç') : '🔒 ' + (h.xp === 'hepsi' ? 'Bütün rozetler' : h.xp + ' XP');
+      b.append(e, a, sm);
+      b.addEventListener('click', () => {
+        if (!acik){ bildir('🔒 ' + h.ad + ' ' + (h.xp === 'hepsi' ? 'bütün rozetleri toplayınca' : h.xp + ' XP\'de') + ' açılır.'); return; }
+        K.hv = { acik: true, sec: i }; kaydet(); hayvanBaslat(); rozetVer('hayvan'); hayvanListeCiz(); hvDurumCiz();
+      });
+      kap.appendChild(b);
+    });
+  }
+  function hvDurumCiz(){ $('hvAcKapa').textContent = K.hv.acik ? 'Hayvanı gizle' : 'Hayvanı göster'; yaz('hvDurum', HAYVANLAR.filter(hvAcikMi).length + ' / ' + HAYVANLAR.length + ' hayvan açık'); }
+  $('hvAcKapa').addEventListener('click', () => {
+    K.hv.acik = !K.hv.acik; kaydet();
+    if (K.hv.acik){ if (!hvAcikMi(HAYVANLAR[K.hv.sec])) K.hv.sec = 0; hayvanBaslat(); rozetVer('hayvan'); } else hayvanDurdur();
+    hvDurumCiz(); hayvanListeCiz();
+  });
+  function hayvanKontrol(){
+    const n = HAYVANLAR.filter(hvAcikMi).length;
+    if (K.hvSay === undefined){ K.hvSay = n; kaydet(); return; }
+    if (n > K.hvSay){ const yeni = HAYVANLAR.filter(hvAcikMi)[n - 1]; K.hvSay = n; kaydet();
+      setTimeout(() => bildir('🐾 Yeni hayvan açıldı: ' + yeni.em + ' ' + yeni.ad + '! Menü → Hayvan arkadaş', 3600), 4200); }
+  }
+  hayvanListeCiz(); hvDurumCiz(); hayvanKontrol();
+  if (K.hv.acik && kartSahibi() && hvAcikMi(HAYVANLAR[K.hv.sec])) hayvanBaslat();
 
   /* ---------- Konfeti ---------- */
   function konfeti(){
@@ -1945,9 +2664,9 @@ textarea{min-height:64px;resize:vertical}
   const kisaDevre = () => {
     document.body.classList.add('kisa'); document.querySelector('main').classList.add('sarsil');
     ton(60, .6, 'sawtooth'); try { navigator.vibrate && navigator.vibrate([80, 40, 120]); } catch(e){}
-    bildir('⚡ KISA DEVRE! Bütün LED\'ler aynı anda yandı.');
+    $('kisaKart').classList.add('goster');
     rozetVer('kisa');
-    setTimeout(() => { document.body.classList.remove('kisa'); document.querySelector('main').classList.remove('sarsil'); }, 1300);
+    setTimeout(() => { $('kisaKart').classList.remove('goster'); document.body.classList.remove('kisa'); document.querySelector('main').classList.remove('sarsil'); }, 1600);
   };
   yanK.addEventListener('pointerdown', () => { basTimer = setTimeout(kisaDevre, 700); });
   ['pointerup','pointerleave','pointercancel'].forEach(ev => yanK.addEventListener(ev, () => clearTimeout(basTimer)));
@@ -2022,6 +2741,7 @@ textarea{min-height:64px;resize:vertical}
     tYaz('eem@kart:~$ ' + v);
     if (!k) return;
     if (k.indexOf('tema') === 0){
+      if (!kartSahibi()){ tYaz('ERİŞİM REDDEDİLDİ: temalar kart sahiplerine özel. Kartını telefonuna dokundur.'); return; }
       const ad = TEMA_AD[k.split(' ')[1]];
       if (!ad) { tYaz('Kullanım: tema pcb | defter | osiloskop | sakiz | altin'); return; }
       const kt = KILITLI_TEMALAR.find(t => t.ad === ad);
@@ -2040,7 +2760,9 @@ textarea{min-height:64px;resize:vertical}
 
   /* ======================= NFC ile geliş ======================= */
   function kartGeldi(){
+    const ilk = !kartSahibi(); K.kartSahibi = true;
     K.kartSayisi = (K.kartSayisi || 0) + 1; kaydet(); xpVer(20);
+    if (ilk) setTimeout(() => bildir('🔓 Kartın tanındı! Oyunlar, Gizli Kasa, temalar ve menüdeki her şey bu telefonda açıldı.', 3800), 6500);
     rozetVer('kart');
     if (K.kartSayisi >= 5) rozetVer('kart5'); if (K.kartSayisi >= 10) rozetVer('kart10'); if (K.kartSayisi >= 25) rozetVer('kart25');
     const sonraki = [5, 10, 25].find(n => n > K.kartSayisi);
